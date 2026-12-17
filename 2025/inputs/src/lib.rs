@@ -1,7 +1,7 @@
 pub fn fetch_input(day: usize, part: Option<usize>) -> Vec<String> {
-    let mut inputs_path = format!("./day-{day}");
+    let mut inputs_path = format!("./");
     if let Some(part) = part {
-        inputs_path.push_str(&format!("-part-{part}"));
+        inputs_path.push_str(&format!("part-{part}"));
     };
     let path = std::path::absolute(&inputs_path);
     println!("{path:?}");

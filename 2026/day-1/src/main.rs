@@ -3,7 +3,7 @@ use std::collections::HashMap;
 use inputs::fetch_input;
 
 fn main() {
-    let mut data = fetch_input(1);
+    let mut data = fetch_input(1, None);
     data.sort();
     let nums =
         data.iter()
@@ -13,13 +13,13 @@ fn main() {
                 map
             });
 
+    let multiply = |total, (num, _): &(&u64, _)| total * *num;
+
     let mut sorted_by_count = nums.iter().collect::<Vec<_>>();
     sorted_by_count.sort_by_key(|a| a.1);
-    let highest = sorted_by_count
-        .iter()
-        .rev()
-        .take(3)
-        .fold(1, |total, (num, _count)| total * *num);
+    let lowest = sorted_by_count.iter().take(3).fold(1, multiply);
+    let highest = sorted_by_count.iter().rev().take(3).fold(1, multiply);
 
-    println!("{highest:?}");
+    println!("lo: {lowest:?}");
+    println!("hi: {highest:?}");
 }
