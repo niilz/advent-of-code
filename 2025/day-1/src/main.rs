@@ -6,8 +6,8 @@ fn main() {
     let mut current = 50;
 
     let mut zeros = 0;
-    for clicks in &inputs[..10] {
-        dbg!(clicks);
+    for clicks in &inputs {
+        //dbg!(clicks);
         current = turn(current, clicks);
         if current == 0 {
             zeros += 1;

@@ -7,7 +7,7 @@ pub fn fetch_input(day: u8) -> Vec<String> {
         }
         _ => {
             let session = std::env::var("ADVENT_SESSION").expect("missing $ADVENT_SESSION token");
-            const BASE_URL: &str = "https://adventofcode.com/2025/day";
+            const BASE_URL: &str = "https://adventofcode.com/2026/day";
             let url = format!("{BASE_URL}/{day}/input");
             let client = reqwest::blocking::Client::new();
             let input = client
